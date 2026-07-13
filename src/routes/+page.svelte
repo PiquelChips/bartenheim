@@ -1,8 +1,17 @@
 <script lang="ts">
 	const photos = [
-		{ src: '/images/rental-house-exterior.svg', alt: 'Placeholder for the exterior of the rental house' },
-		{ src: '/images/rental-house-living-room.svg', alt: 'Placeholder for the rental house living room' },
-		{ src: '/images/rental-house-bedroom.svg', alt: 'Placeholder for a bedroom in the rental house' },
+		{
+			src: '/images/rental-house-exterior.svg',
+			alt: 'Placeholder for the exterior of the rental house'
+		},
+		{
+			src: '/images/rental-house-living-room.svg',
+			alt: 'Placeholder for the rental house living room'
+		},
+		{
+			src: '/images/rental-house-bedroom.svg',
+			alt: 'Placeholder for a bedroom in the rental house'
+		},
 		{ src: '/images/rental-house-garden.svg', alt: 'Placeholder for the rental house garden' }
 	];
 
@@ -48,11 +57,17 @@
 		<div class="hero-copy">
 			<p class="eyebrow">Bartenheim · Alsace</p>
 			<h1 id="hero-title">Votre parenthèse<br />à la maison.</h1>
-			<p class="intro">Une maison douce et accueillante, pensée pour ralentir, se retrouver et découvrir l’Alsace à votre rythme.</p>
+			<p class="intro">
+				Une maison douce et accueillante, pensée pour ralentir, se retrouver et découvrir l’Alsace à
+				votre rythme.
+			</p>
 			<a class="button" href="#contact">Réserver votre séjour <span aria-hidden="true">↗</span></a>
 		</div>
 		<div class="hero-image">
-			<img src="/images/rental-house-exterior.svg" alt="Placeholder for the exterior of the rental house" />
+			<img
+				src="/images/rental-house-exterior.svg"
+				alt="Placeholder for the exterior of the rental house"
+			/>
 			<div class="image-note">Votre photo extérieure ici</div>
 		</div>
 	</section>
@@ -62,7 +77,10 @@
 			<p class="eyebrow">Un séjour en toute simplicité</p>
 			<h2 id="details-title">Tout ce qu’il faut pour se sentir chez soi.</h2>
 		</div>
-		<p>Ajoutez ici quelques mots sur votre maison, son atmosphère et ce qui rend le séjour unique. Cette section est prête à accueillir vos informations pratiques.</p>
+		<p>
+			Ajoutez ici quelques mots sur votre maison, son atmosphère et ce qui rend le séjour unique.
+			Cette section est prête à accueillir vos informations pratiques.
+		</p>
 		<div class="facts" aria-label="Informations clés">
 			<div><strong>—</strong><span>voyageurs</span></div>
 			<div><strong>—</strong><span>chambres</span></div>
@@ -76,17 +94,35 @@
 				<p class="eyebrow">En images</p>
 				<h2 id="gallery-title">Découvrez les lieux.</h2>
 			</div>
-			<p>{String(currentPhoto + 1).padStart(2, '0')} <span>/ {String(photos.length).padStart(2, '0')}</span></p>
+			<p>
+				{String(currentPhoto + 1).padStart(2, '0')}
+				<span>/ {String(photos.length).padStart(2, '0')}</span>
+			</p>
 		</div>
 		<div class="carousel">
-			<button class="arrow previous" type="button" aria-label="Photo précédente" onclick={() => showPhoto(currentPhoto - 1)}>←</button>
+			<button
+				class="arrow previous"
+				type="button"
+				aria-label="Photo précédente"
+				onclick={() => showPhoto(currentPhoto - 1)}>←</button
+			>
 			<img src={photos[currentPhoto].src} alt={photos[currentPhoto].alt} />
 			<div class="image-note">Remplacez ce fichier par votre photo</div>
-			<button class="arrow next" type="button" aria-label="Photo suivante" onclick={() => showPhoto(currentPhoto + 1)}>→</button>
+			<button
+				class="arrow next"
+				type="button"
+				aria-label="Photo suivante"
+				onclick={() => showPhoto(currentPhoto + 1)}>→</button
+			>
 		</div>
 		<div class="dots" aria-label="Choisir une photo">
-			{#each photos as _, index}
-				<button class:active={currentPhoto === index} type="button" aria-label={`Afficher la photo ${index + 1}`} onclick={() => showPhoto(index)}></button>
+			{#each photos as photo, index (photo.src)}
+				<button
+					class:active={currentPhoto === index}
+					type="button"
+					aria-label={`Afficher la photo ${index + 1}`}
+					onclick={() => showPhoto(index)}
+				></button>
 			{/each}
 		</div>
 	</section>
@@ -95,7 +131,9 @@
 		<p class="eyebrow">Envie de venir ?</p>
 		<h2 id="contact-title">Faisons connaissance.</h2>
 		<p>Pour les disponibilités et tarifs, écrivez-nous directement.</p>
-		<a class="button light" href="mailto:bonjour@votre-domaine.fr">bonjour@votre-domaine.fr <span aria-hidden="true">↗</span></a>
+		<a class="button light" href="mailto:bonjour@votre-domaine.fr"
+			>bonjour@votre-domaine.fr <span aria-hidden="true">↗</span></a
+		>
 	</section>
 </main>
 
