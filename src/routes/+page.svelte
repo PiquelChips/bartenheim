@@ -85,7 +85,7 @@
 			<button class="arrow next" type="button" aria-label="Photo suivante" onclick={() => showPhoto(currentPhoto + 1)}>→</button>
 		</div>
 		<div class="dots" aria-label="Choisir une photo">
-			{#each photos as photo, index}
+			{#each photos as _, index}
 				<button class:active={currentPhoto === index} type="button" aria-label={`Afficher la photo ${index + 1}`} onclick={() => showPhoto(index)}></button>
 			{/each}
 		</div>
