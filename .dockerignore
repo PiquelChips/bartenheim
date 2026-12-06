@@ -1,7 +1,9 @@
 # Dockerfiles
 Dockerfile
 .dockerignore
-docker-stack.yml
+
+# Deployment manifest
+infra/
 
 # Git files
 .gitignore
