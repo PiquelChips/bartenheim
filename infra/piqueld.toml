@@ -23,10 +23,10 @@ sync = true
 web_host = "maison-rose.eu"
 www_host = "www.maison-rose.eu"
 
-# Hostnames one label below maison-rose.eu, the deepest names Cloudflare's
-# universal certificate covers. Hostnames have no default: an environment without its own fails to
-# deploy instead of competing for production's. Previews are public, so anyone
-# with a preview's URL can open it.
+# Preview hostnames sit one label below maison-rose.eu, the deepest names
+# Cloudflare's universal certificate covers. Hostnames have no default: an
+# environment without its own fails to deploy instead of competing for
+# production's. Previews are public, so anyone with a preview's URL can open it.
 [spec.previews]
 visibility = "public"
 
