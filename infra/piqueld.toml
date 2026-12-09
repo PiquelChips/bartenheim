@@ -1,6 +1,7 @@
 #:schema https://raw.githubusercontent.com/sourceorigin-dev/piqueld/main/docs/application-manifest.schema.json
-# The site on piqueld, at https://maison-rose.eu. piqueld reads this file from
-# `main` on each deployment, and deploys every push to `main`.
+# The site on piqueld, at https://maison-rose.eu. production reads this file
+# from `main` and deploys every push to `main`. Previews deploy other branches,
+# or local worktrees, each reading this file from its own branch.
 api_version = "piqueld.dev/v1alpha1"
 kind = "Application"
 
@@ -17,6 +18,21 @@ branch = "main"
 
 [spec.environments.production]
 sync = true
+
+[spec.environments.production.variables]
+web_host = "maison-rose.eu"
+www_host = "www.maison-rose.eu"
+
+# Preview hostnames sit one label below maison-rose.eu, the deepest names
+# Cloudflare's universal certificate covers. Hostnames have no default: an
+# environment without its own fails to deploy instead of competing for
+# production's. Previews are public, so anyone with a preview's URL can open it.
+[spec.previews]
+visibility = "public"
+
+[spec.previews.variables]
+web_host = "${{ env.slug }}.maison-rose.eu"
+www_host = "www-${{ env.slug }}.maison-rose.eu"
 
 # The static site, built from this repository's Dockerfile at the commit this
 # manifest was read from, served by nginx on port 80.
@@ -37,12 +53,16 @@ port = 80
 path = "/"
 
 [[spec.routes]]
-hostname = "maison-rose.eu"
+name = "web"
+hostname = "${{ vars.web_host }}"
 service = "web"
 port = 80
 visibility = "public"
 
+# Routes cannot be limited to one environment, so previews redirect their own
+# `www` name too.
 [[spec.routes]]
-hostname = "www.maison-rose.eu"
-redirect = { to = "https://maison-rose.eu" }
+name = "www"
+hostname = "${{ vars.www_host }}"
+redirect = { to = "https://${{ vars.web_host }}" }
 visibility = "public"
