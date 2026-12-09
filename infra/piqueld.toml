@@ -25,9 +25,10 @@ www_host = "www.maison-rose.eu"
 
 # Flat hostnames, so one `*.dev.maison-rose.eu` certificate covers every
 # preview. Hostnames have no default: an environment without its own fails to
-# deploy instead of competing for production's.
+# deploy instead of competing for production's. Previews are public, so anyone
+# with a preview's URL can open it.
 [spec.previews]
-visibility = "private"
+visibility = "public"
 
 [spec.previews.variables]
 web_host = "${{ env.slug }}.dev.maison-rose.eu"
