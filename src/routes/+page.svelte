@@ -29,6 +29,7 @@
 		content="Découvrez cette maison à louer à Bartenheim : un lieu confortable pour votre prochain séjour en Alsace."
 	/>
 	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://maison-rose.eu/" />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content="Maison à louer | Bartenheim" />
 	<meta
