@@ -23,16 +23,16 @@ sync = true
 web_host = "maison-rose.eu"
 www_host = "www.maison-rose.eu"
 
-# Flat hostnames, so one `*.dev.maison-rose.eu` certificate covers every
-# preview. Hostnames have no default: an environment without its own fails to
+# Hostnames one label below maison-rose.eu, the deepest names Cloudflare's
+# universal certificate covers. Hostnames have no default: an environment without its own fails to
 # deploy instead of competing for production's. Previews are public, so anyone
 # with a preview's URL can open it.
 [spec.previews]
 visibility = "public"
 
 [spec.previews.variables]
-web_host = "${{ env.slug }}.dev.maison-rose.eu"
-www_host = "www-${{ env.slug }}.dev.maison-rose.eu"
+web_host = "${{ env.slug }}.maison-rose.eu"
+www_host = "www-${{ env.slug }}.maison-rose.eu"
 
 # The static site, built from this repository's Dockerfile at the commit this
 # manifest was read from, served by nginx on port 80.
